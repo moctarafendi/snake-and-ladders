@@ -72,3 +72,5 @@ cannot be square 1 or 100 or be reused, and jumps cannot chain.
 
 The DOM tests stub `showModal` and `close`, which jsdom does not implement.
 Native popup behaviour, including Esc, should be checked in a real browser.
+
+## Prompt Attached in file ./PROMPT.md
