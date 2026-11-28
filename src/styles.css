@@ -1,0 +1,171 @@
+:root {
+  --ink: #1f2933;
+  --square-light: #fff8e7;
+  --square-dark: #f3e6c4;
+  --ladder-bg: #e3f4e5;
+  --ladder-text: #17662a;
+  --snake-bg: #fde7e7;
+  --snake-text: #b3141d;
+  --current-bg: #1d4ed8;
+  --current-text: #ffffff;
+
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: inline-block;
+  width: 1.5rem;
+  border: 1px solid var(--ink);
+  font-weight: 700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 10), minmax(0, 1fr));
+  border: 2px solid var(--ink);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #c9b98f;
+  background: var(--square-light);
+  font-size: clamp(0.55rem, 2.2vw, 0.85rem);
+  line-height: 1.1;
+}
+
+/* In a serpentine layout, neighbouring squares always differ in parity. */
+.cell.even {
+  background: var(--square-dark);
+}
+
+.cell.ladder,
+.swatch.ladder {
+  background: var(--ladder-bg);
+  color: var(--ladder-text);
+}
+
+.cell.snake,
+.swatch.snake {
+  background: var(--snake-bg);
+  color: var(--snake-text);
+}
+
+.cell .number {
+  color: var(--ink);
+}
+
+.jump {
+  font-weight: 700;
+}
+
+.pawn {
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 0.8;
+}
+
+.cell.current,
+.swatch.current {
+  background: var(--current-bg);
+  color: var(--current-text);
+}
+
+.cell.current .number {
+  color: var(--current-text);
+}
+
+.position-line {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+}
+
+#position {
+  font-weight: 700;
+}
+
+.message {
+  min-height: 1.5em;
+  margin-top: 0;
+}
+
+.controls,
+.controls form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button,
+input {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+input {
+  width: 4rem;
+  text-align: center;
+}
+
+input[aria-invalid='true'] {
+  border: 2px solid var(--snake-text);
+}
+
+button {
+  background: var(--current-bg);
+  color: var(--current-text);
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+dialog {
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}

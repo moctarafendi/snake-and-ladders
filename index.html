@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Snake and Ladders</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Snake and Ladders</h1>
+
+      <ul class="legend">
+        <li><span class="swatch current">*</span> Your pawn</li>
+        <li><span class="swatch ladder">↑</span> Ladder to</li>
+        <li><span class="swatch snake">↓</span> Snake to</li>
+      </ul>
+
+      <div id="board" class="board" role="list" aria-label="Game board"></div>
+
+      <p class="position-line">Position: <output id="position">-</output></p>
+      <p id="message" class="message" role="status"></p>
+
+      <div class="controls">
+        <button type="button" id="start-button">Start</button>
+        <form id="move-form" novalidate>
+          <label for="roll-input">Roll (1-6)</label>
+          <input id="roll-input" type="text" inputmode="numeric" autocomplete="off" />
+          <button type="submit" id="move-button">Move</button>
+        </form>
+      </div>
+    </main>
+
+    <dialog id="win-dialog" aria-labelledby="win-message">
+      <p id="win-message"></p>
+      <button type="button" id="close-button">Close</button>
+    </dialog>
+  </body>
+</html>
