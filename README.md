@@ -9,11 +9,6 @@ Requires Node.js 22.22.2+, 24.15.0+ or 26+.
 ```bash
 npm install
 npm run dev        # development server
-npm test           # unit and DOM tests
-npm run lint
-npm run format:check
-npm run build      # production build in dist/
-npm run preview    # serve the production build
 ```
 
 ## Rules
